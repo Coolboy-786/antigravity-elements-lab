@@ -1,0 +1,378 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #0a0e1a;
+    color: #e2e8f0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #111827;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #374151;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4b5563;
+  }
+}
+
+@layer components {
+  /* Glass morphism card */
+  .glass-card {
+    background: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+  }
+
+  .glass-card-light {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+  }
+
+  /* Element tile base */
+  .element-tile {
+    position: relative;
+    cursor: pointer;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+  }
+
+  .element-tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .element-tile:hover {
+    transform: scale(1.15) translateY(-4px);
+    z-index: 20;
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+
+  .element-tile:hover::before {
+    opacity: 1;
+  }
+
+  /* Category-specific glow effects */
+  .cat-alkali-metal { 
+    border-color: rgba(255, 107, 107, 0.3);
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.15), rgba(255, 107, 107, 0.05));
+  }
+  .cat-alkali-metal:hover {
+    box-shadow: 0 0 20px rgba(255, 107, 107, 0.4), 0 0 40px rgba(255, 107, 107, 0.2);
+  }
+
+  .cat-alkaline-earth-metal { 
+    border-color: rgba(255, 169, 77, 0.3);
+    background: linear-gradient(135deg, rgba(255, 169, 77, 0.15), rgba(255, 169, 77, 0.05));
+  }
+  .cat-alkaline-earth-metal:hover {
+    box-shadow: 0 0 20px rgba(255, 169, 77, 0.4), 0 0 40px rgba(255, 169, 77, 0.2);
+  }
+
+  .cat-transition-metal { 
+    border-color: rgba(255, 212, 59, 0.3);
+    background: linear-gradient(135deg, rgba(255, 212, 59, 0.12), rgba(255, 212, 59, 0.04));
+  }
+  .cat-transition-metal:hover {
+    box-shadow: 0 0 20px rgba(255, 212, 59, 0.4), 0 0 40px rgba(255, 212, 59, 0.2);
+  }
+  .cat-transition-metal::before {
+    background: linear-gradient(90deg, transparent, rgba(255, 212, 59, 0.1), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .cat-post-transition-metal { 
+    border-color: rgba(105, 219, 124, 0.3);
+    background: linear-gradient(135deg, rgba(105, 219, 124, 0.15), rgba(105, 219, 124, 0.05));
+  }
+  .cat-post-transition-metal:hover {
+    box-shadow: 0 0 20px rgba(105, 219, 124, 0.4), 0 0 40px rgba(105, 219, 124, 0.2);
+  }
+
+  .cat-metalloid { 
+    border-color: rgba(56, 217, 169, 0.3);
+    background: linear-gradient(135deg, rgba(56, 217, 169, 0.15), rgba(56, 217, 169, 0.05));
+  }
+  .cat-metalloid:hover {
+    box-shadow: 0 0 20px rgba(56, 217, 169, 0.4), 0 0 40px rgba(56, 217, 169, 0.2);
+  }
+
+  .cat-nonmetal { 
+    border-color: rgba(77, 171, 247, 0.3);
+    background: linear-gradient(135deg, rgba(77, 171, 247, 0.15), rgba(77, 171, 247, 0.05));
+  }
+  .cat-nonmetal:hover {
+    box-shadow: 0 0 20px rgba(77, 171, 247, 0.4), 0 0 40px rgba(77, 171, 247, 0.2);
+  }
+
+  .cat-halogen { 
+    border-color: rgba(116, 143, 252, 0.3);
+    background: linear-gradient(135deg, rgba(116, 143, 252, 0.15), rgba(116, 143, 252, 0.05));
+  }
+  .cat-halogen:hover {
+    box-shadow: 0 0 20px rgba(116, 143, 252, 0.4), 0 0 40px rgba(116, 143, 252, 0.2);
+  }
+
+  .cat-noble-gas { 
+    border-color: rgba(218, 119, 242, 0.3);
+    background: linear-gradient(135deg, rgba(218, 119, 242, 0.15), rgba(218, 119, 242, 0.05));
+  }
+  .cat-noble-gas:hover {
+    box-shadow: 0 0 20px rgba(218, 119, 242, 0.5), 0 0 40px rgba(218, 119, 242, 0.3), 0 0 60px rgba(218, 119, 242, 0.1);
+  }
+  .cat-noble-gas::before {
+    background: radial-gradient(circle, rgba(218, 119, 242, 0.2), transparent 70%);
+    animation: pulse-slow 3s ease-in-out infinite;
+  }
+
+  .cat-lanthanide { 
+    border-color: rgba(247, 131, 172, 0.3);
+    background: linear-gradient(135deg, rgba(247, 131, 172, 0.15), rgba(247, 131, 172, 0.05));
+  }
+  .cat-lanthanide:hover {
+    box-shadow: 0 0 20px rgba(247, 131, 172, 0.4), 0 0 40px rgba(247, 131, 172, 0.2);
+  }
+
+  .cat-actinide { 
+    border-color: rgba(229, 153, 247, 0.3);
+    background: linear-gradient(135deg, rgba(229, 153, 247, 0.15), rgba(229, 153, 247, 0.05));
+  }
+  .cat-actinide:hover {
+    box-shadow: 0 0 20px rgba(229, 153, 247, 0.4), 0 0 40px rgba(229, 153, 247, 0.2);
+  }
+
+  .cat-unknown { 
+    border-color: rgba(148, 163, 184, 0.3);
+    background: linear-gradient(135deg, rgba(148, 163, 184, 0.1), rgba(148, 163, 184, 0.03));
+  }
+  .cat-unknown:hover {
+    box-shadow: 0 0 20px rgba(148, 163, 184, 0.3), 0 0 40px rgba(148, 163, 184, 0.15);
+  }
+
+  /* Modal overlay */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fade-in 0.2s ease-out;
+  }
+
+  .modal-content {
+    background: linear-gradient(145deg, #111827, #1a2332);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: scale-in 0.3s ease-out;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Tooltip */
+  .tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(17, 24, 39, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 10px 14px;
+    white-space: nowrap;
+    z-index: 30;
+    animation: slide-up 0.2s ease-out;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+  }
+
+  .tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: rgba(17, 24, 39, 0.95);
+  }
+
+  /* Reaction chamber */
+  .reaction-chamber {
+    background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.1), transparent 70%);
+    border: 2px dashed rgba(59, 130, 246, 0.3);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+  }
+
+  .reaction-chamber.active {
+    border-color: rgba(59, 130, 246, 0.6);
+    background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.2), transparent 70%);
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.2);
+  }
+
+  .reaction-chamber.over {
+    border-color: rgba(34, 197, 94, 0.6);
+    background: radial-gradient(ellipse at center, rgba(34, 197, 94, 0.2), transparent 70%);
+    box-shadow: 0 0 40px rgba(34, 197, 94, 0.3);
+  }
+
+  /* Draggable element */
+  .draggable-element {
+    cursor: grab;
+    transition: all 0.2s ease;
+  }
+  .draggable-element:active {
+    cursor: grabbing;
+  }
+  .draggable-element:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Particle effects */
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* Quiz option */
+  .quiz-option {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .quiz-option:hover {
+    border-color: rgba(99, 102, 241, 0.5);
+    background: rgba(99, 102, 241, 0.1);
+    transform: translateX(4px);
+  }
+  .quiz-option.correct {
+    border-color: rgba(34, 197, 94, 0.7);
+    background: rgba(34, 197, 94, 0.15);
+  }
+  .quiz-option.incorrect {
+    border-color: rgba(239, 68, 68, 0.7);
+    background: rgba(239, 68, 68, 0.15);
+  }
+
+  /* Achievement badge */
+  .achievement-badge {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s ease;
+  }
+  .achievement-badge.unlocked {
+    border-color: rgba(250, 204, 21, 0.4);
+    background: rgba(250, 204, 21, 0.08);
+  }
+  .achievement-badge.unlocked::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(250, 204, 21, 0.1), transparent);
+  }
+  .achievement-badge:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Nav link */
+  .nav-link {
+    position: relative;
+    padding: 8px 16px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    color: #94a3b8;
+    font-weight: 500;
+  }
+  .nav-link:hover {
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .nav-link.active {
+    color: #818cf8;
+    background: rgba(99, 102, 241, 0.12);
+  }
+}
+
+/* Pulse animation for noble gases */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+/* Shimmer for metals */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Reaction animation */
+@keyframes reaction-glow {
+  0% { box-shadow: 0 0 10px rgba(59, 130, 246, 0.3); }
+  25% { box-shadow: 0 0 30px rgba(168, 85, 247, 0.5); }
+  50% { box-shadow: 0 0 50px rgba(250, 204, 21, 0.6); }
+  75% { box-shadow: 0 0 30px rgba(34, 197, 94, 0.5); }
+  100% { box-shadow: 0 0 10px rgba(59, 130, 246, 0.3); }
+}
+
+/* Background grid pattern */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Ambient glow */
+.ambient-glow {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
